@@ -66,7 +66,7 @@ class HoldNote: public Archetype {
 			}
 			currId = EntityDataArray[currId].generic[4];
 		}
-		
+
 		time = time * timeMagic / bpm;
 		time /= levelSpeed;
 		holdTime = holdTime * timeMagic / bpm;
@@ -122,18 +122,18 @@ class HoldNote: public Archetype {
 					ExportValue(judgeTime, times.now - time);
 				}
 				SpawnParticleEffect(
-					If(isPerfect, Effects.Perfect, Effects.Great), 
-					{ effectX1, effectY1 }, 
+					If(isPerfect, Effects.Perfect, Effects.Great),
+					{ effectX1, effectY1 },
 					{ effectX2, effectY2 },
-					{ effectX3, effectY3 }, 
-					{ effectX4, effectY4 }, 
+					{ effectX3, effectY3 },
+					{ effectX4, effectY4 },
 					effectDurationTime,
 					false
 				);
 			} else {
 				if (!comboChanged) {
 					combo = 0;
-					judgeStatus = Min(judgeStatus, 0); 
+					judgeStatus = Min(judgeStatus, 0);
 					ExportValue(judgeResult, 0);
 					ExportValue(judgeTime, times.now - time);
 				}
@@ -158,11 +158,11 @@ class HoldNote: public Archetype {
 		// 画粒子效果
 		if (isActive && !released && times.now <= time + holdTime && times.now - lastSpawn >= 30 / bpm) {
 			SpawnParticleEffect(
-				If(isPerfect, Effects.Perfect, Effects.Great), 
-				{ effectX1, effectY1 }, 
-				{ effectX2, effectY2 }, 
-				{ effectX3, effectY3 }, 
-				{ effectX4, effectY4 }, 
+				If(isPerfect, Effects.Perfect, Effects.Great),
+				{ effectX1, effectY1 },
+				{ effectX2, effectY2 },
+				{ effectX3, effectY3 },
+				{ effectX4, effectY4 },
 				effectDurationTime,
 				false
 			);
@@ -174,7 +174,7 @@ class HoldNote: public Archetype {
 		if (times.now < inputTimeMin) return;
 		if (times.now > inputTimeMax) {
 			combo = 0;
-			judgeStatus = Min(judgeStatus, 0); 
+			judgeStatus = Min(judgeStatus, 0);
 			ExportValue(judgeResult, 0);
 			ExportValue(judgeTime, times.now - time);
 			ExportValue(judgeResult2, 1);
@@ -197,13 +197,14 @@ class HoldNote: public Archetype {
 
 		isActive = true;
 		if (Abs(times.now - time) <= judgment.perfect) isPerfect = 1;
-		if (hasSFX && !autoSFX) Play(Clips.Note, minSFXDistance); 
+		if (hasSFX && !autoSFX) Play(Clips.Note, minSFXDistance);
 		input.accuracy = times.now - time;
 		input.bucketIndex = int(NormalHoldBucket);
 		input.bucketValue = (times.now - time) * 1000;
 	}
 
 	SonolusApi updateParallel() {
+		if (despawn.despawn) return;
 		if (times.now < 0 || time - times.now > visibleTime) return;
 		var currentFloorPosition = If(isAbove, positionY, -1 * positionY);
 		if (times.now < time && currentFloorPosition < floorPositionLimit) return;
@@ -216,7 +217,7 @@ class HoldNote: public Archetype {
 			If(isAbove, endFloorPosition - line.generic[5] + yOffset, endFloorPosition + line.generic[5] - yOffset),
 			If(isAbove, speed * (holdTime - times.now + time), -1 * speed * (holdTime - times.now + time))
 		) * stage.h * 0.6;
-		
+
 		var rotate = line.generic[3];
 		var r = Power({dx * dx + dy * dy, 0.5});
 		var hr = Power({dx * dx + dy2 * dy2, 0.5});
@@ -228,7 +229,7 @@ class HoldNote: public Archetype {
 		var hx = hr * Cos(hnewAngle) + line.generic[1], hy = hr * Sin(hnewAngle) + line.generic[2];
 		var x0 = dx * Cos(rotate) + line.generic[1], y0 = dx * Sin(rotate) + line.generic[2];
 		// if (EntityInfo.get(0) == 3094) Debuglog(positionY); Debuglog(speed);
-		
+
 		var vec1Length = noteWidth * size / 2 * If(isMulti, 1062.0 / 989.0, 1), vec1X = vec1Length * Cos(rotate), vec1Y = vec1Length * Sin(rotate);
 		var x1 = x - vec1X, y1 = y - vec1Y, x2 = x + vec1X, y2 = y + vec1Y;
 		var hx1 = hx - vec1X, hy1 = hy - vec1Y, hx2 = hx + vec1X, hy2 = hy + vec1Y;
@@ -250,23 +251,23 @@ class HoldNote: public Archetype {
 		effectX2 = x0 - effectWidth, effectY2 = y0 + effectWidth;
 		effectX3 = x0 + effectWidth, effectY3 = y0 + effectWidth;
 		effectX4 = x0 + effectWidth, effectY4 = y0 - effectWidth;
-		
+
 		Draw(
-			If(isMulti, Sprites.HLHoldHead, Sprites.NormalHoldHead), 
-			{ x3, y3 }, 
-			{ x4, y4 }, 
-			{ x5, y5 }, 
-			{ x6, y6 }, 
-			1000 + 1000 - time + info.index / 10000, 
+			If(isMulti, Sprites.HLHoldHead, Sprites.NormalHoldHead),
+			{ x3, y3 },
+			{ x4, y4 },
+			{ x5, y5 },
+			{ x6, y6 },
+			1000 + 1000 - time + info.index / 10000,
 			If(released, 0.4, 1) * alpha
 		);
 		Draw(
-			If(isMulti, Sprites.HLHoldBody, Sprites.NormalHoldBody), 
-			{ x4, y4 }, 
-			{ hx1, hy1 }, 
-			{ hx2, hy2 }, 
-			{ x5, y5 }, 
-			1000 + 1000 - time + info.index / 10000, 
+			If(isMulti, Sprites.HLHoldBody, Sprites.NormalHoldBody),
+			{ x4, y4 },
+			{ hx1, hy1 },
+			{ hx2, hy2 },
+			{ x5, y5 },
+			1000 + 1000 - time + info.index / 10000,
 			If(released, 0.4, 1) * alpha
 		);
 	}

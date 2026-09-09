@@ -66,9 +66,9 @@ class NormalNote: public Archetype {
 		// appearTime = Max(0, Min(appearTime, time - 0.5));
 		if (hasSFX && autoSFX) PlayScheduled(Clips.Note, time, minSFXDistance);
 		setBucket(
-			NormalNoteBucket, 
-			-1 * judgment.perfect * 1000, judgment.perfect * 1000, 
-			-1 * judgment.great * 1000, judgment.great * 1000, 
+			NormalNoteBucket,
+			-1 * judgment.perfect * 1000, judgment.perfect * 1000,
+			-1 * judgment.great * 1000, judgment.great * 1000,
 			-1 * judgment.good * 1000, judgment.good * 1000
 		);
 	}
@@ -82,10 +82,10 @@ class NormalNote: public Archetype {
 			accscore = accscore + score.perfect;
 			judgeStatus = Min(judgeStatus, 2); combo = combo + 1;
 			SpawnParticleEffect(
-				Effects.Perfect, 
-				{ effectX1, effectY1 }, 
+				Effects.Perfect,
+				{ effectX1, effectY1 },
 				{ effectX2, effectY2 },
-				{ effectX3, effectY3 }, 
+				{ effectX3, effectY3 },
 				{ effectX4, effectY4 },
 				effectDurationTime,
 				false
@@ -101,9 +101,9 @@ class NormalNote: public Archetype {
 			judgeStatus = Min(judgeStatus, 1); combo = combo + 1;
 			SpawnParticleEffect(
 				Effects.Great,
-				{ effectX1, effectY1 }, 
+				{ effectX1, effectY1 },
 				{ effectX2, effectY2 },
-				{ effectX3, effectY3 }, 
+				{ effectX3, effectY3 },
 				{ effectX4, effectY4 },
 				effectDurationTime,
 				false
@@ -154,22 +154,23 @@ class NormalNote: public Archetype {
 	}
 
 	SonolusApi updateParallel() {
+		if (despawn.despawn) return;
 		if (times.now < 0 || time - times.now > visibleTime) return;
 		var currentFloorPosition = If(isAbove, positionY, -1 * positionY);
 		if (times.now < time && currentFloorPosition < floorPositionLimit) return;
 		if (currentFloorPosition * speed > 10 / 3 * 5.85) return;
 		var dx = positionX * stage.w * 0.05625;
 		var dy = If(isAbove, positionY + yOffset, positionY - yOffset) * speed * stage.h * 0.6;
-		
+
 		var rotate = line.generic[3];
 		var r = Power({dx * dx + dy * dy, 0.5});
 		var angle = Arctan2(dy, dx);
 		var newAngle = angle + rotate;
 		var x = r * Cos(newAngle) + line.generic[1], y = r * Sin(newAngle) + line.generic[2];
 		var x0 = dx * Cos(rotate) + line.generic[1], y0 = dx * Sin(rotate) + line.generic[2];
-		
+
 		var sprite = If(
-			HasSkinSprite(Sprites.NormalNote), 
+			HasSkinSprite(Sprites.NormalNote),
 			If(isMulti, Sprites.HLNote, Sprites.NormalNote),
 			Sprites.FallbackNormalNote
 		);
@@ -178,7 +179,7 @@ class NormalNote: public Archetype {
 			If(isMulti, hlNoteRatio, noteRatio),
 			fallBackNoteRatio
 		);
-		var vec1Length = noteWidth * size 
+		var vec1Length = noteWidth * size
 			/ If(isMulti && HasSkinSprite(Sprites.NormalNote), 1, 1)
 			* If(HasSkinSprite(Sprites.NormalNote), 1, 0.5), vec1X = vec1Length * Cos(rotate), vec1Y = vec1Length * Sin(rotate);
 		var x1 = x - vec1X, y1 = y - vec1Y, x2 = x + vec1X, y2 = y + vec1Y;
@@ -193,14 +194,14 @@ class NormalNote: public Archetype {
 		effectX2 = x0 - effectWidth, effectY2 = y0 + effectWidth;
 		effectX3 = x0 + effectWidth, effectY3 = y0 + effectWidth;
 		effectX4 = x0 + effectWidth, effectY4 = y0 - effectWidth;
-		
+
 		Draw(
-			sprite, 
-			{ x3, y3 }, 
-			{ x4, y4 }, 
-			{ x5, y5 }, 
-			{ x6, y6 }, 
-			11000 + 1000 - time + info.index / 10000, 
+			sprite,
+			{ x3, y3 },
+			{ x4, y4 },
+			{ x5, y5 },
+			{ x6, y6 },
+			11000 + 1000 - time + info.index / 10000,
 			If(times.now > time, Max(1 - (times.now - time) / judgment.great, 0), 1) * alpha
 		);
 	}
