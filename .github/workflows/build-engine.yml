@@ -1,0 +1,37 @@
+name: Build Sonolus Phigros Engine
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ cmake zlib1g-dev libssl-dev libjsoncpp-dev
+
+      - name: Compile C++ Engine
+        run: |
+          g++ -O3 -std=c++17 main.cpp -o engine_builder -ljsoncpp -lz -lcrypto
+          ./engine_builder
+
+      - name: Upload Hasil Build
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonolus-engine-files
+          path: |
+            EnginePlayData
+            EngineTutorialData
+            EnginePreviewData
+            EngineWatchData
+            EngineConfiguration
+            EngineRom
