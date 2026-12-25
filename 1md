@@ -140,17 +140,4 @@ The easing functions are as follows:
 | 33 | EaseInBack | `[](double x){ return (x == 0 ? 0 : x == 1 ? 1 : -pow(2, 10 * x - 10) * sin((x * 10 - 10.75) * (2 * acos(-1)) / 3)); }` |
 | 34 | EaseOutBack | `[](double x){ return (x == 0 ? 0 : x == 1 ? 1 : pow(2, -10 * x) * sin((x * 10 - 0.75) * (2 * acos(-1)) / 3) + 1); }` |
 | 35 | EaseInOutBack | `[](double x){ return (x < 0.5 ? EasingFunction[33](x * 2) / 2 : EasingFunction[34](x * 2 - 1) / 2 + 0.5); }` |
-| 36 | EaseOutInBack | `[](double x){ return (x < 0.5 ? EasingFunction[34](x * 2) / 2 : EasingFunction[33](x * 2 - 1) / 2 + 0.5); }` |
-| 37 | EaseNone | `[](double x){ return (x < 0.5 ? 0 : 1); }` |
-
-Performances:
-
-| Chart Name | PRAGMATISM RESURRECTION AT |  祈-我ら神祖と共に歩む者なり- AT | ERABYE CONNEC10N AT | Indelible Scar AT |
-| - | :-: | :-: | :-: | :-: |
-| **Execution Time** | 8.752s | 12.835s | 10.228s | 6.163s |
-| **Events(Before)** | 154436 | 218502 | 146286 | 120007 |
-| **Events(After)** | 7779 | 8669 | 8080 | 5043 |
-| **Chart.json(Before)** | 9256343 | 13226001 | 8741497 | 7308163 |
-| **Chart.json(After)** | 754428 | 959750 | 849974 | 567775 |
-| **LevelData(Before)** | 7406212 | 10463793 | 6893964 | 6000468 |
-| **LevelData(After)** | 387917 | 449083 | 405189 | 272209 |
+| 36 | EaseOutInBack | `[](double x){ return (x < 0.5 ? Ea
